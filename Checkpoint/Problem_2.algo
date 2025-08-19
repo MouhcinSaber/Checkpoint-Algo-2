@@ -1,0 +1,22 @@
+ALGORITHM DOT_PRODUCT
+PROC dot_product(v1, v2, n, ps OUT)
+VAR i: integer
+BEGIN
+    ps := 0
+    FOR i FROM 0 TO n-1 DO
+        ps := ps + v1[i] * v2[i]
+    ENDFOR
+END
+
+ALGORITHM ORTHOGONAL_TEST
+VAR v1[ ], v2[ ], ps: integer, n, i: integer
+BEGIN
+    INPUT n
+    INPUT v1, v2
+    CALL dot_product(v1, v2, n, ps)
+    IF ps = 0 THEN
+        WRITE "v1 and v2 are Orthogonal"
+    ELSE
+        WRITE "v1 and v2 aren't Orthogonal"
+    ENDIF
+END

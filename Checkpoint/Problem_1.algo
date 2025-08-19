@@ -1,0 +1,60 @@
+ALGORITHM SUM ELEMENT
+VAR
+    Sum: integer = 0
+    i: integer
+    Array1 := [3, 1, 7, 9, 5]
+    Array2 := [2, 4,  9, 1, 3]
+    length1 := 0
+    length2 := 0
+    Good : boolean 
+
+BEGIN
+i := 0
+INPUT Array1
+INPUT Array2
+
+// Find the length of the 2 Arrays manually
+length1 := 0
+WHILE Array1[length1] existe DO
+    length1 := length1 + 1
+ENDWHILE
+
+length2 := 0
+WHILE Array2[length2] existe DO
+    length2 := length2 + 1
+ENDWHILE
+
+Sum := 0
+
+
+// Calcul the sum of the elements present in the 2
+Good := True
+
+FOR i FROM 0 TO length1 - 1 DO
+    FOR j FROM 0 TO length2 - 1 DO
+        IF Array1[i] == Array2[j] THEN
+            Good := False
+        ENDIF
+    ENDFOR
+ENDFOR
+
+IF Good THEN
+    sum := sum + Array1[i]
+ENDIF
+
+FOR i FROM 0 TO length2 - 1 DO
+    FOR j FROM 0 TO length1 - 1 DO
+        IF Array2[i] == Array1[j] THEN
+            Good := False
+        ENDIF
+    ENDFOR
+ENDFOR
+
+IF Good THEN
+    sum := sum + Array2[i]
+ENDIF
+
+// Print the result of the operation
+write("The sum of the elements in the array is: " + sum)
+END
+
